@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="lo">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎡 ວົງລໍ້ມະຫາໂຊກ ໝຸນລຸ້ນລ້ານ | ລ້ານຊ້າງ ປະກັນໄພ (LAP)</title>
+  <meta name="description"
+    content="ວົງລໍ້ມະຫາໂຊກ ໝຸນລຸ້ນລ້ານ 50 ຊ່ອງ: ເງິນສົດ 300.000 ກີບ × 10 ລາງວັນ (3.000.000 ກີບ) ແລະ ພາລະກິດສຸດຮາ 40 ຊ່ອງ! ໝຸນໃຫ້ສຸດ ລຸ້ນໃຫ້ມັນ ໄດ້ເງິນກໍດີ ໄດ້ອາຍກໍມ່ວນ!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/wheel-v2.css">
+  <link rel="icon" type="image/jpeg" href="Pictures/3.jpg">
+  <link rel="alternate icon" type="image/svg+xml" href="Pictures/lap-emblem.svg">
+  <link rel="preload" href="Pictures/3.jpg" as="image" type="image/jpeg">
+</head>
+
+<body class="v2-body v2-sidebar-hidden">
+  <!-- Confetti Overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Navigation Header -->
+  <header class="app-header">
+    <div class="logo-area" id="btn-logo-home" title="ວົງລໍ້ມະຫາໂຊກ ໝຸນລຸ້ນລ້ານ">
+      <img src="Pictures/3.jpg" alt="Lanexang Assurance Emblem" class="header-lap-emblem">
+      <div class="header-text-block">
+        <h1 class="logo-title">🎡 ວົງລໍ້ມະຫາໂຊກ ໝຸນລຸ້ນລ້ານ</h1>
+        <p class="logo-subtitle">ໝຸນໃຫ້ສຸດ ລຸ້ນໃຫ້ມັນ ໄດ້ເງິນກໍດີ ໄດ້ອາຍກໍມ່ວນ! 🤣🍻</p>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <!-- 24h Hotline Pill -->
+      <a href="tel:1819" class="stat-pill hotline-pill" title="ສາຍດ່ວນແຈ້ງເຫດ 1819 (24 ຊົ່ວໂມງ)">
+        <span class="hotline-icon">📞</span>
+        <span>1819</span>
+      </a>
+
+      <!-- Total Spins Counter -->
+      <div class="stat-pill score" title="ຈຳນວນຮອບທີ່ໜຸນແລ້ວ">
+        <span>🎡</span>
+        <span id="nav-spins-count">0</span>
+      </div>
+
+      <!-- Auto-Remove Slice Mode Toggle -->
+      <button id="btn-toggle-remove-mode" class="mode-pill stock-active"
+        title="ສະຫຼັບລະຫວ່າງ ລຶບຊ່ອງອອກອັດຕະໂນມັດ / ໝຸນຊ້ຳໄດ້" aria-label="ສະຫຼັບໂໝດລຶບຊ່ອງ">
+        <span id="mode-pill-icon">✂️</span>
+        <span id="mode-pill-text">ລຶບຊ່ອງອອກອັດຕະໂນມັດ</span>
+      </button>
+
+      <!-- Side Panel Toggle -->
+      <button id="btn-toggle-sidebar" class="icon-btn" title="ສະແດງ/ເຊື່ອງ ແຜງຂອງລາງວັນ"
+        aria-label="ສະແດງຫຼືເຊື່ອງແຜງດ້ານຂ້າງ">
+        <span>📊</span>
+      </button>
+
+      <!-- History / Backpack -->
+      <button id="btn-backpack" class="icon-btn" title="ປະຫວັດການໜຸນ &amp; ຜົນລາງວັນ" aria-label="ເບິ່ງປະຫວັດ">
+        <span>🎒</span>
+        <span id="badge-prizes-count" class="badge-counter" style="display: none;">0</span>
+      </button>
+
+      <!-- Sound Toggle -->
+      <button id="btn-sound-toggle" class="icon-btn" title="ເປີດ/ປິດສຽງ" aria-label="ເປີດປິດສຽງ">
+        <span id="sound-icon">🔊</span>
+      </button>
+
+      <!-- Fullscreen Toggle -->
+      <button id="btn-fullscreen" class="icon-btn" title="ເປີດເຕັມຈໍໂທລະທັດ (Fullscreen)" aria-label="ເຕັມຈໍ">
+        <span id="fs-icon">📺</span>
+      </button>
+
+      <!-- 50-Slice Manager -->
+      <button id="btn-manage-prizes" class="icon-btn" title="ຈັດການ 50 ຊ່ອງ &amp; ຂອງລາງວັນ" aria-label="ຈັດການຊ່ອງວົງລໍ້">
+        <span>🎁</span>
+      </button>
+
+      <!-- Rules / Info -->
+      <button id="btn-rules" class="icon-btn" title="ກະຕິກາ &amp; ສີຂອງວົງລໍ້" aria-label="ກະຕິກາ">
+        <span>ℹ️</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="v2-main-wrapper">
+    <div class="v2-stage-layout" id="v2-stage-layout">
+
+      <!-- Left / Center: Wheel Stage Panel -->
+      <section class="v2-wheel-panel" aria-label="ເວທີວົງລໍ້ມະຫາໂຊກ 50 ຊ່ອງ">
+        <div class="wheel-header">
+          <h2 class="wheel-title">🎡 ວົງລໍ້ມະຫາໂຊກ ໝຸນລຸ້ນລ້ານ</h2>
+          <p class="v2-slogan">ໝຸນໃຫ້ສຸດ ລຸ້ນໃຫ້ມັນ ໄດ້ເງິນກໍດີ ໄດ້ອາຍກໍມ່ວນ! 🤣🍻</p>
+          <div class="wheel-badges-row" style="flex-wrap: wrap;">
+            <span class="v2-cash-badge" id="v2-cash-badge">
+              <span>💰</span>
+              <span>ເງິນສົດຄົງເຫຼືອ: <strong id="v2-cash-left">10/10</strong> (<span id="v2-cash-amount-left">3.000.000</span> ກີບ)</span>
+            </span>
+            <span class="v2-slices-badge" id="v2-slices-badge">
+              <span>🎡</span>
+              <span>ຊ່ອງຄົງເຫຼືອ: <strong id="v2-slices-left">50/50</strong></span>
+            </span>
+          </div>
+        </div>
+
+        <div id="wheel-stage-placeholder" style="display: none;"></div>
+        <div class="wheel-stage v2-wheel-stage" id="wheel-stage">
+          <!-- Live Pointer Ticker -->
+          <div class="v2-live-ticker" id="v2-live-ticker" aria-live="polite">
+            <span class="ticker-dot" id="v2-ticker-dot"></span>
+            <span class="ticker-icon" id="v2-ticker-icon">🎡</span>
+            <span class="ticker-text" id="v2-ticker-text">ພ້ອມໜຸນແລ້ວ! ກົດປຸ່ມເພື່ອລຸ້ນເງິນ 300.000 ກີບ</span>
+          </div>
+
+          <canvas id="lucky-wheel-canvas" width="580" height="580" tabindex="0" role="button"
+            aria-label="ວົງລໍ້ມະຫາໂຊກ ໝຸນລຸ້ນລ້ານ" title="ກົດເພື່ອໜູນວົງລໍ້ (SPIN)"></canvas>
+        </div>
+
+        <div class="v2-wheel-controls">
+          <button id="btn-spin-wheel" class="btn-primary btn-gold pulse-btn" title="ກົດໜູນວົງລໍ້ເລີຍ">
+            <span>✨</span>
+            <span id="btn-spin-wheel-text">ກົດໜູນວົງລໍ້ເລີຍ! (SPIN)</span>
+          </button>
+
+          <button id="btn-restore-all" class="btn-secondary" style="display: none;" title="ຄືນທຸກຊ່ອງເພື່ອຫຼິ້ນໃໝ່">
+            <span>🔄</span>
+            <span id="btn-restore-all-text">ຄືນທຸກຊ່ອງ</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Live Category Board & Recent Winners -->
+      <aside class="v2-side-panel" id="v2-side-panel" aria-label="ສະຫຼຸບໝວດໝູ່ ແລະ ຜົນລ່າສຸດ">
+        <!-- Category Summary + Remaining Slices -->
+        <div class="v2-board-card">
+          <div class="v2-card-header">
+            <h3 class="v2-card-title"><span>🎯</span> <span>ໝວດໝູ່ &amp; ຊ່ອງຄົງເຫຼືອ</span></h3>
+            <div style="display: flex; align-items: center; gap: 0.35rem;">
+              <button id="btn-board-manage" class="v2-mini-btn" title="ຈັດການຊ່ອງວົງລໍ້ທັງໝົດ">
+                <span>⚙️</span> <span>ຈັດການຊ່ອງ</span>
+              </button>
+              <button id="btn-close-sidebar" class="v2-drawer-close-btn" title="ປິດແຜງດ້ານຂ້າງ" aria-label="ປິດແຜງດ້ານຂ້າງ">✕</button>
+            </div>
+          </div>
+
+          <!-- 5 Color-Coded Category Pills (click to filter) -->
+          <div class="v2-cat-pills-grid" id="v2-category-summary">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div class="v2-board-list" id="v2-prize-board-list">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Recent Winners Feed -->
+        <div class="v2-recent-card">
+          <div class="v2-card-header">
+            <h3 class="v2-card-title"><span>🏆</span> <span>ຜົນການໜຸນລ່າສຸດ</span></h3>
+            <span id="v2-recent-count" style="font-size: 0.76rem; color: var(--text-muted); font-weight: 700;">0 ຮອບ</span>
+          </div>
+          <div class="v2-recent-list" id="v2-recent-list">
+            <!-- Rendered dynamically -->
+          </div>
+          <div class="v2-recent-footer">
+            <button id="btn-quick-history" class="btn-secondary" title="ເບິ່ງປະຫວັດທັງໝົດ">
+              <span>📋</span> <span>ເບິ່ງທັງໝົດ</span>
+            </button>
+            <button id="btn-quick-export-csv" class="btn-secondary" title="ສົ່ງອອກປະຫວັດເປັນ CSV">
+              <span>📥</span> <span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- MODAL 1: PRIZE / MISSION RESULT -->
+  <div class="modal-overlay" id="modal-prize">
+    <div class="modal-card" id="modal-prize-card">
+      <button class="modal-close-btn" id="btn-close-prize-modal" aria-label="ປິດ">✕</button>
+      <div class="modal-category-pill" id="modal-prize-category">💰 ເງິນສົດ 300.000 ກີບ</div>
+      <div class="prize-icon-large" id="modal-prize-icon">💰</div>
+      <h3 class="prize-result-title" id="modal-prize-title">🎉 ຍິນດີນຳ! ທ່ານໄດ້ຮັບ</h3>
+      <div class="prize-result-name" id="modal-prize-name">ລາງວັນໃຫຍ່ ເງິນສົດ 300.000 ກີບ</div>
+      <p class="prize-result-desc" id="modal-prize-desc">ລາຍລະອຽດ</p>
+      <div class="modal-stock-note" id="modal-stock-note"></div>
+
+      <div class="prize-claim-code-box" id="modal-claim-box" style="display: none;">
+        <span class="claim-code-label">ລະຫັດຮັບເງິນສົດ:</span>
+        <span class="claim-code-val" id="modal-claim-code">LAP-ABC123</span>
+      </div>
+
+      <div style="display: flex; gap: 0.65rem; justify-content: center; flex-wrap: wrap;">
+        <button id="btn-modal-spin-again" class="btn-primary btn-gold">
+          <span>🎡</span>
+          <span>ໜູນຕໍ່ອີກຮອບ!</span>
+        </button>
+        <button id="btn-modal-view-backpack" class="btn-secondary">
+          <span>🎒</span>
+          <span>ເບິ່ງປະຫວັດ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: FULL SPIN HISTORY -->
+  <div class="modal-overlay" id="modal-inventory">
+    <div class="modal-card" style="max-width: 660px;">
+      <button class="modal-close-btn" id="btn-close-inventory-modal" aria-label="ປິດ">✕</button>
+      <div style="font-size: 2.1rem; margin-bottom: 0.3rem;">🎒</div>
+      <h3 style="font-size: 1.38rem; font-weight: 800; margin-bottom: 0.25rem;">ປະຫວັດການໜຸນ &amp; ຜົນລາງວັນ</h3>
+      <p id="history-summary-line" style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.8rem;">
+        ລວມທັງໝົດ 0 ຮອບ • ແຈກເງິນສົດແລ້ວ 0 ກີບ
+      </p>
+
+      <div class="history-filter-tabs" id="history-filter-tabs">
+        <button class="history-tab active" data-filter="all">ທັງໝົດ</button>
+        <button class="history-tab" data-filter="cash">💰 ເງິນສົດ</button>
+        <button class="history-tab" data-filter="mission">😂 ພາລະກິດ</button>
+      </div>
+
+      <div class="inventory-list" id="inventory-items-container">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div style="display: flex; gap: 0.65rem; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-top: 1rem;">
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button id="btn-export-csv" class="btn-secondary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">
+            <span>📥</span> Export CSV
+          </button>
+          <button id="btn-clear-inventory" class="btn-secondary" style="font-size: 0.85rem; padding: 0.5rem 1rem; color: #f87171;">
+            <span>🗑️</span> ລຶບປະຫວັດ
+          </button>
+        </div>
+        <button id="btn-inventory-close" class="btn-primary btn-gold" style="font-size: 0.92rem; padding: 0.58rem 1.4rem;">
+          <span>🎡</span> ກັບໄປໜຸນຕໍ່
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: RULES & COLOR GUIDE -->
+  <div class="modal-overlay" id="modal-rules">
+    <div class="modal-card" style="max-width: 650px; text-align: left;">
+      <button class="modal-close-btn" id="btn-close-rules-modal" aria-label="ປິດ">✕</button>
+      <h3
+        style="font-size: 1.38rem; font-weight: 800; margin-bottom: 0.85rem; color: var(--accent-gold); display: flex; align-items: center; gap: 0.5rem;">
+        <span>ℹ️</span> ກະຕິກາ ວົງລໍ້ມະຫາໂຊກ ໝຸນລຸ້ນລ້ານ
+      </h3>
+
+      <div style="display: flex; flex-direction: column; gap: 0.72rem; font-size: 0.9rem; line-height: 1.6; color: #e2e8f0;">
+        <p class="rules-slogan-banner">🎡 ໝຸນໃຫ້ສຸດ ລຸ້ນໃຫ້ມັນ ໄດ້ເງິນກໍດີ ໄດ້ອາຍກໍມ່ວນ! 🤣🍻</p>
+        <p id="rules-overview-line"><strong>1. ໂຄງສ້າງວົງລໍ້ 50 ຊ່ອງ (ລວມມູນຄ່າເງິນສົດ 3.000.000 ກີບ):</strong></p>
+        <ul style="margin-left: 1.25rem; list-style-type: disc;">
+          <li id="rules-cash-line">💰 <strong>ລາງວັນໃຫຍ່ ເງິນສົດ × 10 ລາງວັນ</strong> (ກະຈາຍສະຫຼັບທົ່ວວົງລໍ້)</li>
+          <li id="rules-mission-line">😂 <strong>ລາງວັນພາລະກິດສຸດຮາ 40 ລາງວັນ</strong></li>
+        </ul>
+
+        <p><strong>2. ຄວາມໝາຍຂອງສີເທິງວົງລໍ້:</strong></p>
+        <ul id="rules-color-list" style="margin-left: 1.25rem; list-style-type: none; padding-left: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 0.75rem;">
+          <li>🟡 <strong>ສີທອງ:</strong> ເງິນສົດ 300.000 ກີບ (10 ຊ່ອງ)</li>
+          <li>🔵 <strong>ສີຟ້າ:</strong> ເກມໃນວົງເບຍ (10 ຊ່ອງ)</li>
+          <li>🔴 <strong>ສີແດງ:</strong> ພາລະກິດສຸດຮາ (10 ຊ່ອງ)</li>
+          <li>🟣 <strong>ສີມ່ວງ:</strong> ແຊວກັນໃນບໍລິສັດ (10 ຊ່ອງ)</li>
+          <li>🟢 <strong>ສີຂຽວ:</strong> ລາງວັນກວນໆ (10 ຊ່ອງ)</li>
+        </ul>
+
+        <p><strong>3. ກົດພິເສດ:</strong></p>
+        <ul style="margin-left: 1.25rem; list-style-type: disc;">
+          <li><strong>✂️ ລຶບຊ່ອງອອກອັດຕະໂນມັດ:</strong> ໝຸນໄດ້ຊ່ອງໃດແລ້ວຈະລຶບຊ່ອງນັ້ນອອກ ເພື່ອໃຫ້ແຈກຄົບທັງ 10 ລາງວັນໃຫຍ່ (ສາມາດປິດ/ເປີດໄດ້ທີ່ແຖບເທິງ).</li>
+          <li><strong>🥤 ການຊົນຈອກໃຊ້ນ້ຳຫຍັງກໍໄດ້</strong> ແລະ <strong>🔀 ໃຫ້ປ່ຽນພາລະກິດໄດ້ຖ້າບໍ່ສະດວກ</strong>.</li>
+        </ul>
+
+        <p><strong>4. ຄີລັດ:</strong> <code>Space</code> / <code>Enter</code> = ໜຸນວົງລໍ້ • <code>Esc</code> = ປິດໜ້າຕ່າງ</p>
+      </div>
+
+      <div style="margin-top: 1.25rem; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 0.75rem;">
+        <button id="btn-close-rules-confirm" class="btn-primary btn-gold" style="padding: 0.6rem 1.8rem;">
+          ເຂົ້າໃຈແລ້ວ, ໝຸນເລີຍ!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: 50-SLICE MANAGER -->
+  <div class="modal-overlay" id="modal-manage-prizes">
+    <div class="modal-card modal-manage-card">
+      <button class="modal-close-btn" id="btn-close-manage-prizes-modal" aria-label="ປິດ">✕</button>
+
+      <div class="manage-header">
+        <div class="manage-header-icon">🎁</div>
+        <div>
+          <h3 class="manage-header-title">ຈັດການ 50 ຊ່ອງ &amp; ຂອງລາງວັນ</h3>
+          <p class="manage-header-sub">ຄົ້ນຫາ, ເພີ່ມ, ແກ້ໄຂ, ເປີດ/ປິດຊ່ອງ ຫຼື ຣີເຊັດກັບຄືນຄົບ 50 ຊ່ອງຕົ້ນສະບັບ</p>
+        </div>
+      </div>
+
+      <div class="manage-toolbar">
+        <div class="manage-search-group">
+          <input type="text" id="manage-prizes-search" placeholder="🔍 ຄົ້ນຫາຂໍ້ຄວາມພາລະກິດ ຫຼື ເງິນສົດ..." class="manage-input">
+          <select id="manage-category-filter" class="manage-select" aria-label="ກັ່ນຕອງໝວດໝູ່">
+            <option value="ALL">ທຸກໝວດໝູ່</option>
+            <option value="cash">🟡 ເງິນສົດ 300.000 ກີບ</option>
+            <option value="beer">🔵 ໝວດມ່ວນໆໃນວົງເບຍ</option>
+            <option value="funny">🔴 ໝວດພາລະກິດສຸດຮາ</option>
+            <option value="office">🟣 ໝວດແຊວກັນໃນບໍລິສັດ</option>
+            <option value="troll">🟢 ໝວດກວນໆ ລຸ້ນໆ ປັ່ນປ່ວນ</option>
+          </select>
+        </div>
+
+        <div class="manage-btn-group">
+          <button id="btn-add-prize" class="btn-primary" style="padding: 0.48rem 0.95rem; font-size: 0.85rem;">
+            <span>➕</span> ເພີ່ມຊ່ອງ
+          </button>
+          <button id="btn-distribute-slices" class="btn-secondary" style="padding: 0.48rem 0.82rem; font-size: 0.82rem; color: #fde047;" title="ຈັດລຽງກະຈາຍຊ່ອງເງິນສົດ ແລະ ສີໝວດຕ່າງໆໃຫ້ສະໝໍ່າສະເໝີທົ່ວວົງລໍ້">
+            <span>🔀</span> ກະຈາຍຊ່ອງໃຫ້ສະໝໍ່າສະເໝີ
+          </button>
+          <button id="btn-copy-slices-json" class="btn-secondary" style="padding: 0.48rem 0.82rem; font-size: 0.82rem; color: #bae6fd;" title="ຄັດລອກຂໍ້ມູນທີ່ແກ້ໄຂເປັນ JSON ເພື່ອສົ່ງໃນແຊັດ">
+            <span>📋</span> ຄັດລອກ JSON
+          </button>
+          <button id="btn-export-slices-json" class="btn-secondary" style="padding: 0.48rem 0.82rem; font-size: 0.82rem;" title="ດາວໂຫຼດຂໍ້ມູນຊ່ອງທັງໝົດເປັນໄຟລ໌ JSON">
+            <span>💾</span> ສົ່ງອອກ JSON
+          </button>
+          <label class="btn-secondary" style="padding: 0.48rem 0.82rem; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem;" title="ນຳເຂົ້າໄຟລ໌ JSON">
+            <span>📂</span> ນຳເຂົ້າ JSON
+            <input type="file" id="input-import-slices-json" accept=".json" style="display: none;">
+          </label>
+          <button id="btn-restore-all-prizes" class="btn-secondary" style="padding: 0.48rem 0.85rem; font-size: 0.83rem; color: #6ee7b7;" title="ຄືນສະຖານະທຸກຊ່ອງໃຫ້ໝຸນໄດ້ໝົດ">
+            <span>🔄</span> ຄືນທຸກຊ່ອງ
+          </button>
+          <button id="btn-reset-prizes" class="btn-secondary" style="padding: 0.48rem 0.85rem; font-size: 0.83rem; color: #f87171;" title="ຣີເຊັດເປັນ 50 ຊ່ອງຕົ້ນສະບັບ">
+            <span>♻️</span> ຄ່າເລີ່ມຕົ້ນ 50 ຊ່ອງ
+          </button>
+        </div>
+      </div>
+
+      <div class="manage-stats-bar" style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <span>ທັງໝົດ: <strong id="manage-prizes-total-items" style="color: var(--accent-gold);">50</strong> ຊ່ອງ</span>
+        <span>ຍັງເຫຼືອເທິງວົງລໍ້: <strong id="manage-prizes-total-slices" style="color: #6ee7b7;">50</strong> ຊ່ອງ</span>
+        <span>ເງິນສົດຄົງເຫຼືອ: <strong id="manage-prizes-total-cash" style="color: #fde047;">3.000.000 ກີບ</strong></span>
+      </div>
+
+      <div class="manage-questions-list" id="manage-prizes-list">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: EDIT / ADD SLICE FORM -->
+  <div class="modal-overlay" id="modal-edit-prize">
+    <div class="modal-card modal-edit-card">
+      <button class="modal-close-btn" id="btn-close-edit-prize-modal" aria-label="ປິດ">✕</button>
+
+      <div class="edit-header">
+        <h3 class="manage-header-title" id="edit-prize-form-title">
+          <span>🎁</span> ເພີ່ມ / ແກ້ໄຂຊ່ອງວົງລໍ້
+        </h3>
+        <p class="manage-header-sub" id="edit-prize-form-sub">ກຳນົດຂໍ້ຄວາມ, ໝວດໝູ່, ໄອຄອນ ແລະ ສີ</p>
+      </div>
+
+      <form id="form-edit-prize" class="edit-question-form">
+        <input type="hidden" id="edit-prize-id" value="">
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label for="edit-prize-name" class="form-label">🏷️ ຊື່ / ຂໍ້ຄວາມເຕັມ:</label>
+            <input type="text" id="edit-prize-name" class="form-control" required placeholder="ເຊັ່ນ: ເຕັ້ນໂຊ 15 ວິນາທີ">
+          </div>
+          <div class="form-group">
+            <label for="edit-prize-short" class="form-label">🔤 ຂໍ້ຄວາມສັ້ນ (ເທິງວົງລໍ້):</label>
+            <input type="text" id="edit-prize-short" class="form-control" required placeholder="ເຊັ່ນ: ເຕັ້ນໂຊ 15 ວິ">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label for="edit-prize-category" class="form-label">📂 ໝວດໝູ່:</label>
+            <select id="edit-prize-category" class="form-control">
+              <option value="cash">🟡 ເງິນສົດ 300.000 ກີບ</option>
+              <option value="beer">🔵 ໝວດມ່ວນໆໃນວົງເບຍ</option>
+              <option value="funny">🔴 ໝວດພາລະກິດສຸດຮາ</option>
+              <option value="office">🟣 ໝວດແຊວກັນໃນບໍລິສັດ</option>
+              <option value="troll">🟢 ໝວດກວນໆ ລຸ້ນໆ ປັ່ນປ່ວນ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-prize-icon" class="form-label">🎨 ໄອຄອນ Emoji:</label>
+            <input type="text" id="edit-prize-icon" class="form-control" required placeholder="ເຊັ່ນ: 💰, 🍻, 😂">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label for="edit-prize-color" class="form-label">🌈 ສີຊ່ອງ:</label>
+            <div style="display: flex; gap: 0.4rem; align-items: center;">
+              <input type="color" id="edit-prize-color" value="#2563EB" style="width: 40px; height: 38px; border-radius: 6px; border: 1px solid var(--border-glass); cursor: pointer; background: transparent;">
+              <input type="text" id="edit-prize-color-text" class="form-control" value="#2563EB" style="flex: 1;">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edit-prize-cash" class="form-label">💰 ມູນຄ່າເງິນ (ກີບ):</label>
+            <input type="number" id="edit-prize-cash" class="form-control" min="0" step="1000" value="0">
+          </div>
+          <div class="form-group">
+            <label for="edit-prize-weight" class="form-label">🎯 ນ້ຳໜັກສຸ່ມ:</label>
+            <input type="number" id="edit-prize-weight" class="form-control" min="0.1" max="100" step="0.1" value="1">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-prize-desc" class="form-label">📝 ລາຍລະອຽດເພີ່ມເຕີມ:</label>
+          <textarea id="edit-prize-desc" class="form-control form-textarea" rows="2" placeholder="ລາຍລະອຽດທີ່ສະແດງເວລາໝຸນໄດ້ຊ່ອງນີ້..."></textarea>
+        </div>
+
+        <div class="form-actions-row">
+          <button type="button" id="btn-cancel-edit-prize" class="btn-secondary">ຍົກເລີກ</button>
+          <button type="submit" id="btn-save-edit-prize" class="btn-primary btn-gold">
+            <span>💾</span> ບັນທຶກຊ່ອງ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="toast-notification"></div>
+
+  <!-- Scripts (V2 Million-Lucky 50-Slice Wheel Edition) -->
+  <script src="js/audio.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/wheel.js"></script>
+  <script src="js/wheel-v2-canvas.js"></script>
+  <script src="js/wheel-v2-game.js"></script>
+  <script src="js/wheel-v2-app.js"></script>
+</body>
+
+</html>

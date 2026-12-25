@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="emblemBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A" />
+      <stop offset="50%" stop-color="#0F2D6B" />
+      <stop offset="100%" stop-color="#07193D" />
+    </linearGradient>
+    <linearGradient id="emblemGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="50%" stop-color="#EAB308" />
+      <stop offset="100%" stop-color="#CA8A04" />
+    </linearGradient>
+    <linearGradient id="emblemRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#B91C1C" />
+    </linearGradient>
+    <filter id="emblemGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="emblemShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <!-- Outer Ring with Gold Rim -->
+  <circle cx="100" cy="100" r="95" fill="url(#emblemBlueGrad)" stroke="url(#emblemGoldGrad)" stroke-width="5" filter="url(#emblemShadow)" />
+  <circle cx="100" cy="100" r="87" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="4,2" />
+
+  <!-- Protective Dynamic Curved Arcs -->
+  <path d="M 35,100 A 65,65 0 0,1 165,100" fill="none" stroke="url(#emblemRedGrad)" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M 45,116 A 55,55 0 0,0 155,116" fill="none" stroke="url(#emblemGoldGrad)" stroke-width="3.5" stroke-linecap="round" />
+
+  <!-- Stylized White Elephant (Lane Xang) -->
+  <g transform="translate(10, 10)">
+    <!-- Elephant Silhouette -->
+    <path d="M 72,46 C 85,42 108,46 114,60 C 119,70 117,84 108,94 C 101,100 95,102 92,109 C 91,114 93,121 99,123 C 102,124 104,122 102,118 C 99,112 101,106 108,100 C 118,92 125,78 122,63 C 119,44 95,36 76,40 C 63,42 54,51 51,64 C 48,76 53,88 61,96 C 64,99 67,97 67,94 C 67,91 62,88 59,82 C 56,72 56,60 64,50 C 67,47 70,45 72,46 Z" fill="#FFFFFF" filter="url(#emblemGlow)" />
+    <!-- Ear -->
+    <path d="M 78,52 C 72,52 64,58 64,69 C 64,80 74,86 81,83 C 84,81 86,77 84,70 C 83,61 84,55 78,52 Z" fill="#E2E8F0" opacity="0.95" />
+    <!-- Tusk -->
+    <path d="M 85,80 C 93,85 101,83 105,77 C 104,78 95,88 82,83 Z" fill="url(#emblemGoldGrad)" />
+    <!-- Eye -->
+    <circle cx="77" cy="61" r="3.5" fill="#0F2D6B" />
+    <circle cx="78" cy="60" r="1.3" fill="#FFFFFF" />
+
+    <!-- Jewels / Star above -->
+    <polygon points="90,28 94,36 86,36" fill="url(#emblemGoldGrad)" />
+    <circle cx="78" cy="32" r="2.5" fill="url(#emblemGoldGrad)" />
+    <circle cx="102" cy="32" r="2.5" fill="url(#emblemGoldGrad)" />
+  </g>
+
+  <!-- Banner for LAP acronym -->
+  <rect x="55" y="146" width="90" height="26" rx="6" fill="#07193D" stroke="url(#emblemGoldGrad)" stroke-width="2" />
+  <text x="100" y="165" font-family="'Outfit', sans-serif" font-size="18" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="3">LAP</text>
+
+  <!-- Top Curved Text indicator: LANEXANG -->
+  <path id="curve" d="M 30,100 A 70,70 0 0,1 170,100" fill="none" />
+  <text font-family="'Outfit', sans-serif" font-size="10" font-weight="800" fill="#FDE047" letter-spacing="2">
+    <textPath href="#curve" xlink:href="#curve" startOffset="50%" text-anchor="middle">
+      LANEXANG ASSURANCE
+    </textPath>
+  </text>
+</svg>
